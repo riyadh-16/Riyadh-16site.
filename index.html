@@ -61,7 +61,7 @@ async function publishNumber(){const title=$('newTitle').value.trim(),number=Num
 async function changePassword(){try{await api('/admin/password',{oldPassword:$('oldPassword').value,newPassword:$('newPassword').value});$('oldPassword').value='';$('newPassword').value='';say('Admin password updated.')}catch(e){say(e.message)}}
 $('year').textContent=new Date().getFullYear();refresh();setInterval(refresh,10000);
 (async()=>{try{const d=await api('/auth/status');if(d.authenticated){$('stepPhone').classList.add('hidden');$('adminPanel').classList.remove('hidden')}}catch{}})();
-</script>// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+<script>
 const firebaseConfig = {
   apiKey: "AIzaSyC060zQ7zwfbAbd2CDbv5OO7q0lWIuxB7g",
   authDomain: "riyadh-16-ed2a3.firebaseapp.com",
@@ -70,5 +70,7 @@ const firebaseConfig = {
   messagingSenderId: "668995886125",
   appId: "1:668995886125:web:6392cb5505716ecb44aca4",
   measurementId: "G-NVEM0RZYRV"
-};</script >
+};
+firebase.initializeapp(firebaseConfig);
+  </script >
 </body></html>
